@@ -2,6 +2,21 @@ import { createServerClient } from '@supabase/ssr'
 import { NextResponse, type NextRequest } from 'next/server'
 
 export async function proxy(request: NextRequest) {
+  // research.hypersymmetry.io (and research.localhost in dev) serves the
+  // public research site. Its root shows /research; any other path goes back
+  // to the main domain. No Supabase session work is needed there.
+  const host = (request.headers.get('host') ?? '').toLowerCase()
+  if (host.startsWith('research.')) {
+    const { pathname } = request.nextUrl
+    if (pathname === '/' || pathname === '/research') {
+      const url = request.nextUrl.clone()
+      url.pathname = '/research'
+      return NextResponse.rewrite(url)
+    }
+    const mainHost = host.replace(/^research\./, '')
+    return NextResponse.redirect(new URL(pathname + request.nextUrl.search, `${request.nextUrl.protocol}//${mainHost}`))
+  }
+
   let supabaseResponse = NextResponse.next({ request })
 
   const supabase = createServerClient(
@@ -25,7 +40,7 @@ export async function proxy(request: NextRequest) {
 
   const pathname = request.nextUrl.pathname
   const isAuthPage = pathname.startsWith('/login') || pathname.startsWith('/signup') || pathname.startsWith('/auth')
-  const isPublicPage = pathname === '/' || isAuthPage
+  const isPublicPage = pathname === '/' || pathname === '/research' || isAuthPage
 
   // A redirect response must carry over any auth cookies Supabase refreshed
   // during getUser(). Returning a bare NextResponse.redirect() drops the
