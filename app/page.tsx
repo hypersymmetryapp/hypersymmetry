@@ -6,9 +6,9 @@ import { createClient } from "@/lib/supabase/server";
 import Grain from "@/components/Grain";
 
 export const metadata: Metadata = {
-  title: "hypersymmetry: a planning workspace and a quantitative research lab",
+  title: "hypersymmetry: from idea to done, in one connected plan",
   description:
-    "hypersymmetry builds a planning workspace that connects ideas to goals to tasks, and runs a research lab that replicates quantitative finance papers as reproducible code.",
+    "hypersymmetry is a planning workspace that connects ideas to goals to tasks, alongside AI-driven proprietary research.",
 };
 
 const RESEARCH_URL = "https://research.hypersymmetry.io";
@@ -51,7 +51,7 @@ export default async function Landing() {
           <p className="mx-auto mt-6 max-w-2xl text-base leading-relaxed text-stone-400 sm:text-lg">
             hypersymmetry is a planning workspace that links your ideas to your goals to the tasks
             that get them done, for yourself or with your team. Alongside it, hypersymmetry research
-            replicates quantitative finance papers as clean, reproducible code.
+            does AI-driven proprietary research.
           </p>
           <div className="mt-10 flex flex-wrap items-center justify-center gap-3">
             <Link href="/signup" className="inline-flex items-center gap-2 rounded-md bg-white px-5 py-2.5 text-sm font-medium text-black hover:bg-stone-200">
@@ -88,12 +88,9 @@ export default async function Landing() {
             <div className="relative">
               <p className="font-mono text-xs uppercase tracking-widest text-white/70">hypersymmetry research</p>
               <h2 className="mt-3 max-w-2xl text-2xl font-semibold tracking-tight text-white sm:text-4xl">
-                Quantitative finance papers, replicated and tested out of sample.
+                AI-driven proprietary research.
               </h2>
-              <p className="mt-4 max-w-xl text-white/80">
-                We take published arXiv q-fin research, rebuild it as clean Python, and stress-test
-                whether the results hold up on data the authors never saw.
-              </p>
+              <p className="mt-3 font-mono text-sm text-white/70">More coming soon.</p>
               <span className="mt-8 inline-flex items-center gap-2 text-sm font-medium text-white">
                 research.hypersymmetry.io <ArrowUpRight size={16} className="transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
               </span>
